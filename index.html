@@ -6,7 +6,7 @@
 <title>Happy Birthday Adek Esha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,600&family=Sniglet:wght@400;800&family=Dancing+Script:wght@600;700&family=Caveat:wght@500;600&family=Playfair+Display:ital,wght@1,700&family=Quicksand:wght@400;500;600;700&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,600&family=Sniglet:wght@400;800&family=Dancing+Script:wght@600;700&family=Caveat:wght@500;600&family=Playfair+Display:ital,wght@1,700&family=Quicksand:wght@400;500;600;700&family=Fredoka:wght@400;600&family=Pacifico&family=Shrikhand&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--pill:#fff;--pt:#7C354F;--tt:#B66E80;--card:#FFF9EE;--ct:#7C354F;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -472,6 +472,20 @@ body:has(#play .pw) #hud,body:has(#play .pw) #title,body:has(#play .hb2) #title{
 .paper{max-height:calc(100dvh - 92px);padding:24px 22px 18px}
 .paper h3{font-size:42px}
 @media(max-height:700px){.pcr{display:none}.paper h3{font-size:36px}}
+
+/* V12: letter clears bottom badge, no heart by signature, new title fonts */
+@keyframes popc2{from{transform:translateX(-50%) scale(.94);opacity:0}}
+.pw{top:calc(env(safe-area-inset-top,0px) + 8px);bottom:calc(env(safe-area-inset-bottom,0px) + 96px);transform:translateX(-50%);justify-content:center;animation-name:popc2}
+.paper{max-height:calc(100dvh - 177px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+.pbtn{position:relative;z-index:2}
+.psig{padding-right:8px}
+
+:root{--birthday-size:clamp(32px,9vw,48px);--surprise-size:clamp(46px,13.5vw,74px);--hud-gap:22px}
+@media(max-height:700px){:root{--birthday-size:28px;--surprise-size:44px}}
+@media(max-height:570px){:root{--birthday-size:24px;--surprise-size:36px;--hud-gap:14px}}
+#title .birthday-word{font-family:'Shrikhand','Playfair Display',Georgia,serif !important;font-style:normal !important;font-weight:400 !important;letter-spacing:1px !important;line-height:1.1 !important;color:#e0457f !important;-webkit-text-stroke:7px #fff;paint-order:stroke fill;filter:drop-shadow(0 4px 0 #ffc2d8) drop-shadow(0 8px 10px rgba(224,69,127,.28))}
+#title .surprise-word{font-family:'Pacifico','Brush Script MT',cursive !important;font-weight:400 !important;letter-spacing:0 !important;line-height:1.2 !important;margin-top:-2px !important;color:#d63b76 !important;-webkit-text-stroke:9px #fff;paint-order:stroke fill;filter:drop-shadow(0 4px 0 #ffc2d8) drop-shadow(0 8px 10px rgba(214,59,118,.28))}
+#hud{top:calc(env(safe-area-inset-top,0px) + var(--heading-top) + var(--birthday-size)*1.1 + var(--surprise-size)*1.2 + var(--hud-gap)) !important}
 </style>
 </head>
 <body>
@@ -588,8 +602,8 @@ function envelope(){const L=$('#play');L.hidden=false;L.style.background='';L.cl
   const e=L.querySelector('.env3');
   e.addEventListener('click',()=>{if(e.classList.contains('open'))return;e.classList.add('open');[392,523,659,784].forEach((f,k)=>T(()=>mb(f,1),k*130));
     T(()=>{hint('Baca pelan-pelan yaa');const c=document.createElement('div');c.className='pw';
-      c.innerHTML='<div class="paper"><div class="pcr"></div><h3>Dear Esha,</h3><div class="dv"></div><div class="bd"><p>halooo adek, ciee udah nambah aja umurnya. sekarang adek makin besar dan makin cantik.</p><p>terima kasih karena adek udah bertahan dan terus jadi diri sendiri. perjalanannya ngga selalu mulus, tapi look at you, adek masih di sini dan ibun bangga sekali sama adek.</p><p>semoga tahun ini adek lebih sering ketemu hal-hal baik, mimpinya terwujud satu per satu, dan adek dikelilingi orang-orang yang tulus sayang sama adek.</p><p>happy birthday, princess esha! semoga hidup adek seindah happily ever after. i’m rooting for you, adek. always!</p></div><div class="psig"><span>with love, Ibun</span><i>♥</i></div></div><button class="btn pbtn">Lipat kembali</button>';
-      const fit=()=>{const bd=c.querySelector('.bd');let f=30;const st=v=>{c.style.setProperty('--fs',v+'px');c.style.setProperty('--lh',Math.round(v*1.45)+'px')};st(f);while(bd.scrollHeight>bd.clientHeight+1&&f>17){f-=.5;st(f)}};L.appendChild(c);fit();document.fonts&&document.fonts.ready.then(fit);addEventListener('resize',fit);
+      c.innerHTML='<div class="paper"><div class="pcr"></div><h3>Dear Esha,</h3><div class="dv"></div><div class="bd"><p>halooo adek, ciee udah nambah aja umurnya. sekarang adek makin besar dan makin cantik.</p><p>terima kasih karena adek udah bertahan dan terus jadi diri sendiri. perjalanannya ngga selalu mulus, tapi look at you, adek masih di sini dan ibun bangga sekali sama adek.</p><p>semoga tahun ini adek lebih sering ketemu hal-hal baik, mimpinya terwujud satu per satu, dan adek dikelilingi orang-orang yang tulus sayang sama adek.</p><p>happy birthday, princess esha! semoga hidup adek seindah happily ever after. i’m rooting for you, adek. always!</p></div><div class="psig"><span>with love, Ibun</span></div></div><button class="btn pbtn">Lipat kembali</button>';
+      const fit=()=>{const bd=c.querySelector('.bd');let f=30;const st=v=>{c.style.setProperty('--fs',v+'px');c.style.setProperty('--lh',Math.round(v*1.45)+'px')};st(f);while(bd.scrollHeight>bd.clientHeight+1&&f>15){f-=.5;st(f)}bd.style.overflowY=bd.scrollHeight>bd.clientHeight+1?'auto':'hidden'};L.appendChild(c);fit();document.fonts&&document.fonts.ready.then(fit);addEventListener('resize',fit);
       L.querySelector('.ew')?.remove();c.querySelector('button').onclick=()=>{L.hidden=true;L.innerHTML='';L.style.background='';L.classList.remove('envelope-scene');confetti();done()}},1500)},{once:true})}
 function reset(){TM.forEach(clearTimeout);TM=[];PA=[];phase='key';prog=rot=gifts=0;tempo=1;document.body.classList.remove('day');W.setAttribute('class','');$('#hud').style.visibility='';$('#play').hidden=true;$('#play').classList.remove('envelope-scene');$('#play').innerHTML='';$('#play').style.background='';$('#card').hidden=true;$('#card').classList.remove('go','shake');build();bind();
   hint('Putar kunci emasnya untuk memulai pesta kecil Esha');$('#replay').hidden=true}
